@@ -1,23 +1,30 @@
 package com.talkora.chat.data.remote
 
+import android.content.Context
+import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import okhttp3.MultipartBody
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
-import java.io.File
 
 object ImgBBUploader {
     private const val API_KEY = "4f38972579278a8ed030ea57fbddc6cd"
     private val client = OkHttpClient()
 
-    suspend fun uploadImage(file: File): Result<String> = withContext(Dispatchers.IO) {
+    suspend fun uploadImageFromUri(context: Context, uri: Uri): Result<String> = withContext(Dispatchers.IO) {
         try {
+            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                ?: return@withContext Result.failure(Exception("Cannot read image bytes"))
+
             val requestBody = MultipartBody.Builder()
                 .setType(MultipartBody.FORM)
-                .addFormDataPart("image", file.name, file.asRequestBody())
+                .addFormDataPart(
+                    "image",
+                    "talkora_media_${System.currentTimeMillis()}.jpg",
+                    bytes.toRequestBody("image/*".toMediaTypeOrNull())
+                )
                 .build()
 
             val request = Request.Builder()
@@ -26,12 +33,11 @@ object ImgBBUploader {
                 .build()
 
             val response = client.newCall(request).execute()
-            val responseBody = response.body?.string() ?: ""
-            val json = JSONObject(responseBody)
+            val json = JSONObject(response.body?.string() ?: "")
 
             if (json.getBoolean("success")) {
-                val url = json.getJSONObject("data").getString("url")
-                Result.success(url)
+                val directUrl = json.getJSONObject("data").getString("url")
+                Result.success(directUrl)
             } else {
                 Result.failure(Exception("ImgBB Upload Failed"))
             }
