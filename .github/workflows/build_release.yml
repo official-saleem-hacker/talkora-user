@@ -1,0 +1,58 @@
+name: Build & Release Talkora APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Generate Wrapper & Build APK
+        run: |
+          gradle wrapper --gradle-version 8.5
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+          mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Talkora-v1.0.1.apk
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Talkora-App-Debug
+          path: app/build/outputs/apk/debug/Talkora-v1.0.1.apk
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.1-${{ github.run_number }}
+          name: "Talkora Messenger v1.0.1 (Build ${{ github.run_number }})"
+          body: |
+            ### 🚀 Talkora User App Release
+            - Dynamic Multi-Firebase Shard Manager
+            - ImgBB Media Engine Configured
+            - Clean Room Database & WhatsApp UI
+          draft: false
+          prerelease: false
+          files: app/build/outputs/apk/debug/Talkora-v1.0.1.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "32423665530",
+    "project_id": "talkora-6b85b",
+    "storage_bucket": "talkora-6b85b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:32423665530:android:17e15fafea047bb5fe80c3",
+        "android_client_info": {
+          "package_name": "com.talkora.chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDs-nhO3vFFo8_fKe7Qf-eROmNPBtecx0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
