@@ -22,7 +22,7 @@
     #splash-screen{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#1E82FF,#0A3E91);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .3s,visibility .3s;}
     #splash-screen.fade-out{opacity:0;visibility:hidden;}
     .splash-logo{width:82px;height:82px;border-radius:24px;background:rgba(255,255,255,0.2);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;border:1.5px solid rgba(255,255,255,0.45);}
-    .btn-3d{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border-radius:14px;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(180deg,#3592FF,#1877F2);box-shadow:0 4px 0 var(--primary-dark),0 8px 16px rgba(24,119,242,0.25);}
+    .btn-3d{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:14px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(180deg,#3592FF,#1877F2);box-shadow:0 4px 0 var(--primary-dark),0 8px 16px rgba(24,119,242,0.25);transition:all .15s;}
     .btn-3d:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--primary-dark);}
     .btn-3d:disabled{opacity:.55;cursor:not-allowed;}
     .btn-soft{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:13px;font-weight:700;font-size:13px;color:var(--text);background:var(--surface-soft);border:1px solid var(--border);}
@@ -30,15 +30,46 @@
     .btn-follow-back{padding:7px 15px;border-radius:8px;font-size:12.5px;font-weight:700;background:var(--tiktok-pink);color:#fff;flex-shrink:0;}
     .btn-friends-pill{padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;background:var(--surface-soft);color:var(--text);border:1px solid var(--border);flex-shrink:0;}
     .card-box{background:var(--card);border-radius:18px;box-shadow:var(--shadow-card);border:1px solid var(--border);}
-    .neu-input{width:100%;padding:11px 14px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface-soft);font-size:14px;}
+    .neu-input{width:100%;padding:11px 14px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface-soft);font-size:14px;transition:border-color .15s,background .15s;}
     .neu-input:focus{border-color:var(--primary);background:var(--card);}
-    .full-screen-scroll{position:fixed;inset:0;overflow-y:auto;padding:calc(20px + var(--safe-top)) 16px calc(28px + var(--safe-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);z-index:500;}
-    .auth-box{width:100%;max-width:410px;padding:24px 20px;}
-    .brand-badge{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(145deg,#3290FF,#1463D6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;box-shadow:0 5px 0 #0D4AA6;}
-    .form-group{margin-bottom:11px;}.form-label{display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px;}
+    .full-screen-scroll{position:fixed;inset:0;overflow-y:auto;padding:calc(16px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);z-index:500;}
+    .auth-box{width:100%;max-width:420px;padding:26px 20px;}
+    .brand-badge{width:62px;height:62px;margin:0 auto 12px;border-radius:19px;background:linear-gradient(145deg,#3290FF,#1463D6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:800;box-shadow:0 6px 0 #0D4AA6;}
+    .form-group{margin-bottom:12px;position:relative;}
+    .form-label{display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:5px;}
     .avatar-picker{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;position:relative;background:var(--surface-soft);overflow:hidden;cursor:pointer;border:3px solid var(--card);box-shadow:var(--shadow-card);}
     .avatar-picker img{width:100%;height:100%;object-fit:cover;}
     .avatar-picker-badge{position:absolute;bottom:2px;right:2px;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid var(--card);}
+    
+    /* NEW STYLISH AUTH TABS & CONTROLS */
+    .auth-tab-bar{display:flex;background:var(--surface-soft);border-radius:14px;padding:4px;margin-bottom:18px;border:1px solid var(--border);}
+    .auth-tab-btn{flex:1;padding:10px 8px;border-radius:11px;font-size:13.5px;font-weight:700;color:var(--text-muted);text-align:center;transition:all .2s ease;}
+    .auth-tab-btn.active{background:var(--card);color:var(--primary);box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+    .pass-input-wrap{position:relative;display:flex;align-items:center;}
+    .pass-toggle-eye{position:absolute;right:12px;background:none;border:none;font-size:16px;color:var(--text-muted);cursor:pointer;padding:4px;}
+
+    /* WHATSAPP-STYLE PHONE INPUT WITH COUNTRY CODE PICKER */
+    .phone-input-wrap{display:flex;gap:8px;align-items:center;}
+    .country-code-btn{display:flex;align-items:center;gap:6px;padding:11px 12px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface-soft);font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0;cursor:pointer;}
+    .country-code-btn:hover{border-color:var(--primary);}
+    .flag-icon{font-size:18px;line-height:1;}
+    .country-search-modal{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,0.5);display:flex;align-items:flex-end;justify-content:center;}
+    .country-search-sheet{width:100%;max-width:440px;background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px calc(24px + var(--safe-bottom));max-height:80dvh;display:flex;flex-direction:column;}
+    .country-list-scroll{flex:1;overflow-y:auto;margin-top:10px;}
+    .country-item-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;cursor:pointer;border-bottom:1px solid var(--border);}
+    .country-item-row:hover{background:var(--surface-soft);}
+
+    /* FACEBOOK & TIKTOK STYLE 3D WHEEL DATE OF BIRTH SELECTOR */
+    .wheel-dob-container{position:relative;display:flex;gap:6px;background:var(--surface-soft);border-radius:16px;padding:8px 6px;border:1.5px solid var(--border);margin-top:4px;overflow:hidden;}
+    .wheel-column{flex:1;height:140px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;text-align:center;position:relative;}
+    .wheel-column::-webkit-scrollbar{display:none;}
+    .wheel-spacer{height:50px;flex-shrink:0;}
+    .wheel-item{height:40px;line-height:40px;font-size:14px;font-weight:600;color:var(--text-muted);scroll-snap-align:center;cursor:pointer;transition:all .15s;}
+    .wheel-item.selected{color:var(--primary);font-weight:800;font-size:16px;}
+    .wheel-highlight-band{position:absolute;top:50%;left:8px;right:8px;height:40px;transform:translateY(-50%);border-top:2px solid rgba(24,119,242,0.35);border-bottom:2px solid rgba(24,119,242,0.35);pointer-events:none;background:rgba(24,119,242,0.06);border-radius:8px;}
+    .dob-preview-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:rgba(24,119,242,0.1);color:var(--primary);font-size:12px;font-weight:700;margin-top:6px;}
+
+    /* APP SHELL & LAYOUT */
     #app-shell{position:fixed;inset:0;display:flex;flex-direction:column;max-width:540px;margin:0 auto;background:var(--bg);}
     @media(min-width:541px){#app-shell{border-left:1px solid var(--border);border-right:1px solid var(--border);}}
     .top-bar{position:relative;z-index:40;padding:calc(10px + var(--safe-top)) 14px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--border);}
@@ -227,19 +258,153 @@
     <div class="auth-box card-box" style="text-align:center;"><div class="brand-badge" style="background:linear-gradient(145deg,#FF5B5B,#D92626);">🚫</div><h2 style="font-size:21px;font-weight:800;color:var(--danger);">Account Suspended</h2><p style="font-size:13.5px;color:var(--text-muted);margin:10px 0 20px;">Your account has been suspended by Admin for policy violations.</p><button id="banned-logout-btn" class="btn-danger" style="width:100%;">Sign Out</button></div>
   </section>
 
+  <!-- 1. MODERN MAIN LOGIN & SIGNUP SCREEN -->
   <section id="auth-screen" class="full-screen-scroll hidden">
     <div class="auth-box card-box">
-      <div class="brand-badge">T</div><h1 style="text-align:center;font-size:22px;font-weight:800;">Talkora</h1><p style="text-align:center;font-size:13px;color:var(--text-muted);margin:5px 0 18px;">Sign in or automatically create your account</p>
-      <form id="auth-form">
-        <div class="form-group"><label class="form-label" for="auth-email">Email Address</label><input id="auth-email" type="email" class="neu-input" placeholder="you@example.com" required autocomplete="email" /></div>
-        <div class="form-group"><label class="form-label" for="auth-password">Password</label><input id="auth-password" type="password" class="neu-input" placeholder="Minimum 6 characters" required minlength="6" autocomplete="current-password" /></div>
-        <button id="auth-submit-btn" type="submit" class="btn-3d" style="width:100%;margin-top:4px;">Continue with Email</button>
-      </form>
-      <div style="text-align:right;margin-top:8px;"><button id="forgot-password-btn" type="button" style="font-size:12px;font-weight:700;color:var(--primary);">Forgot Password?</button></div>
-      <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--text-light);font-size:11.5px;font-weight:700;"><span style="flex:1;height:1px;background:var(--border);"></span>OR<span style="flex:1;height:1px;background:var(--border);"></span></div>
-      <button id="google-login-btn" type="button" class="btn-soft" style="width:100%;">Continue with Google</button>
+      <div class="brand-badge">T</div>
+      <h1 style="text-align:center;font-size:23px;font-weight:800;margin-bottom:2px;">Talkora</h1>
+      <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:18px;">Connecting communities & social hub</p>
+      
+      <!-- AUTH TABS -->
+      <div class="auth-tab-bar">
+        <button id="auth-tab-login" type="button" class="auth-tab-btn active">Log In</button>
+        <button id="auth-tab-signup" type="button" class="auth-tab-btn">Create Account</button>
+      </div>
+
+      <!-- VIEW A: LOGIN FORM -->
+      <div id="auth-login-view">
+        <form id="auth-login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input id="login-email" type="email" class="neu-input" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="pass-input-wrap">
+              <input id="login-password" type="password" class="neu-input" placeholder="Enter password" required autocomplete="current-password" />
+              <button type="button" class="pass-toggle-eye" data-target="login-password">👁️</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin:4px 0 14px;">
+            <button id="auth-forgot-trigger-btn" type="button" style="font-size:12.5px;font-weight:700;color:var(--primary);">Forgot Password?</button>
+          </div>
+          <button id="login-submit-btn" type="submit" class="btn-3d" style="width:100%;">Log In</button>
+        </form>
+        <div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--text-light);font-size:11.5px;font-weight:700;"><span style="flex:1;height:1px;background:var(--border);"></span>OR<span style="flex:1;height:1px;background:var(--border);"></span></div>
+        <button id="google-login-btn" type="button" class="btn-soft" style="width:100%;">Continue with Google</button>
+      </div>
+
+      <!-- VIEW B: FULL SIGNUP FORM -->
+      <div id="auth-signup-view" class="hidden">
+        <form id="auth-signup-form">
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Full Name *</label>
+            <input id="signup-name" type="text" class="neu-input" placeholder="e.g. Ali Khan" required maxlength="40" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email Address *</label>
+            <input id="signup-email" type="email" class="neu-input" placeholder="ali@example.com" required autocomplete="email" />
+          </div>
+
+          <!-- WHATSAPP-LIKE COUNTRY CODE SELECTOR & MOBILE NUMBER -->
+          <div class="form-group">
+            <label class="form-label">Mobile Number *</label>
+            <div class="phone-input-wrap">
+              <button id="signup-cc-btn" type="button" class="country-code-btn">
+                <span id="signup-cc-flag" class="flag-icon">🇵🇰</span>
+                <span id="signup-cc-dial">+92</span>
+                <span style="font-size:10px;opacity:.6;">▼</span>
+              </button>
+              <input id="signup-phone" type="tel" class="neu-input" placeholder="300 1234567" required maxlength="15" />
+            </div>
+            <div id="phone-val-error" style="font-size:11.5px;color:var(--danger);font-weight:700;margin-top:4px;" class="hidden"></div>
+          </div>
+
+          <!-- 4. DATE OF BIRTH WHEEL SELECTOR -->
+          <div class="form-group">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <label class="form-label" style="margin-bottom:0;">Date of Birth *</label>
+              <div id="dob-selected-preview" class="dob-preview-badge">📅 15 Aug 2000</div>
+            </div>
+            <div class="wheel-dob-container">
+              <div class="wheel-highlight-band"></div>
+              <!-- DAY COLUMN -->
+              <div class="wheel-column" id="dob-wheel-day">
+                <div class="wheel-spacer"></div>
+                <!-- Dynamic Day Items -->
+                <div class="wheel-spacer"></div>
+              </div>
+              <!-- MONTH COLUMN -->
+              <div class="wheel-column" id="dob-wheel-month">
+                <div class="wheel-spacer"></div>
+                <!-- Dynamic Month Items -->
+                <div class="wheel-spacer"></div>
+              </div>
+              <!-- YEAR COLUMN -->
+              <div class="wheel-column" id="dob-wheel-year">
+                <div class="wheel-spacer"></div>
+                <!-- Dynamic Year Items -->
+                <div class="wheel-spacer"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password (min 6 chars) *</label>
+            <div class="pass-input-wrap">
+              <input id="signup-password" type="password" class="neu-input" placeholder="Create strong password" required minlength="6" />
+              <button type="button" class="pass-toggle-eye" data-target="signup-password">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-confirm-password">Confirm Password *</label>
+            <div class="pass-input-wrap">
+              <input id="signup-confirm-password" type="password" class="neu-input" placeholder="Repeat your password" required minlength="6" />
+              <button type="button" class="pass-toggle-eye" data-target="signup-confirm-password">👁️</button>
+            </div>
+            <div id="pass-match-error" style="font-size:11.5px;color:var(--danger);font-weight:700;margin-top:4px;" class="hidden">Passwords do not match</div>
+          </div>
+
+          <button id="signup-submit-btn" type="submit" class="btn-3d" style="width:100%;margin-top:6px;">Create Account</button>
+        </form>
+      </div>
+
     </div>
   </section>
+
+  <!-- 2. FORGOT PASSWORD DEDICATED SCREEN -->
+  <section id="forgot-password-screen" class="full-screen-scroll hidden">
+    <div class="auth-box card-box">
+      <div class="brand-badge" style="background:linear-gradient(145deg,#3B82F6,#1D4ED8);">🔑</div>
+      <h2 style="text-align:center;font-size:21px;font-weight:800;">Reset Password</h2>
+      <p style="text-align:center;font-size:13px;color:var(--text-muted);margin:6px 0 18px;">Enter your registered email address and we'll send you a password reset link.</p>
+      
+      <form id="forgot-pass-form">
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">Registered Email</label>
+          <input id="forgot-email" type="email" class="neu-input" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <button id="forgot-submit-btn" type="submit" class="btn-3d" style="width:100%;margin-top:4px;">Send Reset Link</button>
+      </form>
+      <button id="forgot-back-btn" type="button" class="btn-soft" style="width:100%;margin-top:10px;">← Back to Log In</button>
+    </div>
+  </section>
+
+  <!-- COUNTRY CODE SEARCH MODAL -->
+  <div id="country-search-modal" class="country-search-modal hidden">
+    <div class="country-search-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div style="font-size:17px;font-weight:800;">Select Country Code</div>
+        <button id="close-country-search" class="icon-btn">✕</button>
+      </div>
+      <div class="wa-search-pill" style="margin-bottom:6px;">
+        <span>🔍</span>
+        <input id="country-filter-input" type="search" placeholder="Search country or code (+92)..." />
+      </div>
+      <div id="country-list-scroll" class="country-list-scroll"></div>
+    </div>
+  </div>
 
   <section id="profile-setup-screen" class="full-screen-scroll hidden">
     <div class="auth-box card-box">
@@ -554,6 +719,32 @@
     const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23DCE9FA'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%231877F2'/%3E%3Cpath d='M20 88c0-18 14-28 30-28s30 10 30 28' fill='%231877F2'/%3E%3C/svg%3E";
     const AD_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231877F2'/%3E%3Ctext x='50' y='60' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='44' font-weight='800'%3EA%3C/text%3E%3C/svg%3E";
 
+    // GLOBAL COUNTRIES DATA FOR WHATSAPP-LIKE PHONE SELECTOR
+    const COUNTRY_CODES = [
+      { name: "Pakistan", code: "+92", flag: "🇵🇰", min: 10, max: 10, prefixRegex: /^3\d{9}$/ },
+      { name: "India", code: "+91", flag: "🇮🇳", min: 10, max: 10 },
+      { name: "United Arab Emirates", code: "+971", flag: "🇦🇪", min: 9, max: 9 },
+      { name: "Saudi Arabia", code: "+966", flag: "🇸🇦", min: 9, max: 9 },
+      { name: "United Kingdom", code: "+44", flag: "🇬🇧", min: 10, max: 10 },
+      { name: "United States", code: "+1", flag: "🇺🇸", min: 10, max: 10 },
+      { name: "Canada", code: "+1", flag: "🇨🇦", min: 10, max: 10 },
+      { name: "Bangladesh", code: "+880", flag: "🇧🇩", min: 10, max: 10 },
+      { name: "Turkey", code: "+90", flag: "🇹🇷", min: 10, max: 10 },
+      { name: "Qatar", code: "+974", flag: "🇶🇦", min: 8, max: 8 },
+      { name: "Oman", code: "+968", flag: "🇴🇲", min: 8, max: 8 },
+      { name: "Kuwait", code: "+965", flag: "🇰🇼", min: 8, max: 8 },
+      { name: "Bahrain", code: "+973", flag: "🇧🇭", min: 8, max: 8 },
+      { name: "Germany", code: "+49", flag: "🇩🇪", min: 10, max: 11 },
+      { name: "Malaysia", code: "+60", flag: "🇲🇾", min: 9, max: 10 },
+      { name: "Australia", code: "+61", flag: "🇦🇺", min: 9, max: 9 },
+      { name: "Other / International", code: "+", flag: "🌍", min: 7, max: 15 }
+    ];
+
+    let selectedCountry = COUNTRY_CODES[0]; // Default Pakistan 🇵🇰 +92
+
+    // MONTHS FOR TIKTOK/FB WHEEL DOB
+    const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    let dobState = { day: 15, month: 8, year: 2000 };
     const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
     const safeString = (v, fb = '') => v === null || v === undefined ? fb : (typeof v === 'string' ? v : (typeof v === 'number' || typeof v === 'boolean' ? String(v) : fb));
     const safeNumber = (v, fb = 0) => { const n = Number(v); return Number.isFinite(n) ? n : fb; };
@@ -630,26 +821,367 @@
       el.querySelectorAll('[data-sw-uid]').forEach((row) => row.addEventListener('click', async () => {
         const uid = row.dataset.swUid; if (uid === state.user?.uid) { document.getElementById('switch-account-modal').classList.add('hidden'); return; }
         const acc = list.find((x) => x.uid === uid); if (!acc) return; document.getElementById('switch-account-modal').classList.add('hidden');
-        try { await signOut(auth); if (acc.email && document.getElementById('auth-email')) document.getElementById('auth-email').value = acc.email; if (document.getElementById('auth-password')) { document.getElementById('auth-password').value = ''; document.getElementById('auth-password').focus(); } showToast(`Sign in to @${safeString(acc.username)}`); } catch (_) {}
+        try { await signOut(auth); if (acc.email && document.getElementById('login-email')) document.getElementById('login-email').value = acc.email; if (document.getElementById('login-password')) { document.getElementById('login-password').value = ''; document.getElementById('login-password').focus(); } showToast(`Sign in to @${safeString(acc.username)}`); } catch (_) {}
       }));
     }
     document.getElementById('close-switch-modal')?.addEventListener('click', () => document.getElementById('switch-account-modal').classList.add('hidden'));
-    document.getElementById('add-new-account-btn')?.addEventListener('click', async () => { document.getElementById('switch-account-modal').classList.add('hidden'); await signOut(auth); if (document.getElementById('auth-email')) document.getElementById('auth-email').value = ''; if (document.getElementById('auth-password')) document.getElementById('auth-password').value = ''; });
+    document.getElementById('add-new-account-btn')?.addEventListener('click', async () => { document.getElementById('switch-account-modal').classList.add('hidden'); await signOut(auth); if (document.getElementById('login-email')) document.getElementById('login-email').value = ''; if (document.getElementById('login-password')) document.getElementById('login-password').value = ''; });
 
-    const splashEl = document.getElementById('splash-screen'), authScreen = document.getElementById('auth-screen'), setupScreen = document.getElementById('profile-setup-screen'), bannedScreen = document.getElementById('banned-screen'), appShell = document.getElementById('app-shell');
+    const splashEl = document.getElementById('splash-screen'), authScreen = document.getElementById('auth-screen'), setupScreen = document.getElementById('profile-setup-screen'), bannedScreen = document.getElementById('banned-screen'), appShell = document.getElementById('app-shell'), forgotScreen = document.getElementById('forgot-password-screen');
     const hideSplash = () => { splashEl?.classList.add('fade-out'); setTimeout(() => splashEl?.classList.add('hidden'), 350); };
     getRedirectResult(auth).catch(() => {});
 
+    /* ====================================================================
+       1 & 2: MODERN LOGIN, SIGNUP & FORGOT PASSWORD FUNCTIONALITY
+       ==================================================================== */
+    // Password visibility eye toggles
+    document.querySelectorAll('.pass-toggle-eye').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.target, inp = document.getElementById(targetId);
+        if (!inp) return;
+        const isPass = inp.type === 'password';
+        inp.type = isPass ? 'text' : 'password';
+        btn.textContent = isPass ? '🙈' : '👁️';
+      });
+    });
+
+    // Auth tab switcher
+    const authTabLogin = document.getElementById('auth-tab-login');
+    const authTabSignup = document.getElementById('auth-tab-signup');
+    const authLoginView = document.getElementById('auth-login-view');
+    const authSignupView = document.getElementById('auth-signup-view');
+
+    function switchAuthMode(mode) {
+      if (mode === 'login') {
+        authTabLogin?.classList.add('active'); authTabSignup?.classList.remove('active');
+        authLoginView?.classList.remove('hidden'); authSignupView?.classList.add('hidden');
+      } else {
+        authTabSignup?.classList.add('active'); authTabLogin?.classList.remove('active');
+        authSignupView?.classList.remove('hidden'); authLoginView?.classList.add('hidden');
+      }
+    }
+    authTabLogin?.addEventListener('click', () => switchAuthMode('login'));
+    authTabSignup?.addEventListener('click', () => switchAuthMode('signup'));
+
+    // Forgot Password Flow
+    document.getElementById('auth-forgot-trigger-btn')?.addEventListener('click', () => {
+      authScreen.classList.add('hidden');
+      forgotScreen.classList.remove('hidden');
+      const curEmail = document.getElementById('login-email')?.value.trim();
+      if (curEmail) document.getElementById('forgot-email').value = curEmail;
+      setTimeout(() => document.getElementById('forgot-email')?.focus(), 100);
+    });
+
+    document.getElementById('forgot-back-btn')?.addEventListener('click', () => {
+      forgotScreen.classList.add('hidden');
+      authScreen.classList.remove('hidden');
+      switchAuthMode('login');
+    });
+
+    document.getElementById('forgot-pass-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = safeString(document.getElementById('forgot-email')?.value).trim(), btn = document.getElementById('forgot-submit-btn');
+      if (!email) { showToast('Please enter your email', 'error'); return; }
+      btn.disabled = true; btn.textContent = 'Sending link...';
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast('Password reset link sent to your email!', 'success');
+        setTimeout(() => {
+          forgotScreen.classList.add('hidden');
+          authScreen.classList.remove('hidden');
+          switchAuthMode('login');
+        }, 1800);
+      } catch (err) {
+        showToast(safeString(err?.message, 'Reset link failed'), 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send Reset Link';
+      }
+    });
+
+    // Login Form Submit
+    document.getElementById('auth-login-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = safeString(document.getElementById('login-email')?.value).trim();
+      const pass = safeString(document.getElementById('login-password')?.value);
+      const btn = document.getElementById('login-submit-btn');
+      if (!email || pass.length < 6) { showToast('Valid email & 6+ character password required', 'error'); return; }
+      btn.disabled = true; btn.textContent = 'Signing in...';
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        const c = safeString(err?.code);
+        if (c === 'auth/user-not-found' || c === 'auth/invalid-credential') showToast('Invalid email or password', 'error');
+        else showToast(safeString(err?.message, 'Login failed'), 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Log In';
+      }
+    });
+
+    /* ====================================================================
+       3: WHATSAPP-LIKE COUNTRY CODE SEARCH & PHONE NUMBER VALIDATION
+       ==================================================================== */
+    const countrySearchModal = document.getElementById('country-search-modal');
+    const countryFilterInput = document.getElementById('country-filter-input');
+    const countryListScroll = document.getElementById('country-list-scroll');
+
+    function renderCountryList(query = '') {
+      const q = query.toLowerCase().trim();
+      const filtered = COUNTRY_CODES.filter(c => c.name.toLowerCase().includes(q) || c.code.includes(q));
+      countryListScroll.innerHTML = filtered.map(c => `
+        <div class="country-item-row" data-cc-code="${escapeHtml(c.code)}">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="flag-icon">${c.flag}</span>
+            <span style="font-size:14px;font-weight:700;">${escapeHtml(c.name)}</span>
+          </div>
+          <span style="font-size:13.5px;font-weight:800;color:var(--primary);">${escapeHtml(c.code)}</span>
+        </div>
+      `).join('');
+
+      countryListScroll.querySelectorAll('[data-cc-code]').forEach(row => {
+        row.addEventListener('click', () => {
+          const code = row.dataset.ccCode;
+          const found = COUNTRY_CODES.find(x => x.code === code) || COUNTRY_CODES[0];
+          selectedCountry = found;
+          document.getElementById('signup-cc-flag').textContent = found.flag;
+          document.getElementById('signup-cc-dial').textContent = found.code;
+          countrySearchModal.classList.add('hidden');
+          validateSignupPhone();
+        });
+      });
+    }
+
+    document.getElementById('signup-cc-btn')?.addEventListener('click', () => {
+      countryFilterInput.value = '';
+      renderCountryList('');
+      countrySearchModal.classList.remove('hidden');
+      setTimeout(() => countryFilterInput?.focus(), 80);
+    });
+    document.getElementById('close-country-search')?.addEventListener('click', () => countrySearchModal.classList.add('hidden'));
+    countryFilterInput?.addEventListener('input', (e) => renderCountryList(e.target.value));
+
+    function validateSignupPhone() {
+      const inp = document.getElementById('signup-phone');
+      const err = document.getElementById('phone-val-error');
+      if (!inp || !err) return false;
+      const raw = inp.value.replace(/[^0-9]/g, '');
+      
+      if (!raw) {
+        err.textContent = 'Phone number is required';
+        err.classList.remove('hidden');
+        return false;
+      }
+
+      // Check obvious fake repetitive numbers like 0000000000 or 123456789
+      if (/^(\d)\1+$/.test(raw) || raw === '1234567890' || raw === '0123456789') {
+        err.textContent = 'Please enter a valid, realistic phone number';
+        err.classList.remove('hidden');
+        return false;
+      }
+
+      // Pakistan (+92) formatting: 3xxxxxxxxx (10 digits)
+      if (selectedCountry.code === '+92') {
+        let clean = raw.startsWith('0') ? raw.slice(1) : raw;
+        if (clean.length !== 10 || !clean.startsWith('3')) {
+          err.textContent = 'Enter a valid 10-digit mobile number starting with 3 (e.g. 300 1234567)';
+          err.classList.remove('hidden');
+          return false;
+        }
+      } else {
+        if (raw.length < (selectedCountry.min || 7) || raw.length > (selectedCountry.max || 14)) {
+          err.textContent = `Number for ${selectedCountry.name} must be ${selectedCountry.min}–${selectedCountry.max} digits`;
+          err.classList.remove('hidden');
+          return false;
+        }
+      }
+
+      err.classList.add('hidden');
+      return true;
+    }
+    document.getElementById('signup-phone')?.addEventListener('input', debounce(validateSignupPhone, 300));
+
+    /* ====================================================================
+       4: FACEBOOK & TIKTOK STYLE 3D WHEEL DATE OF BIRTH SELECTOR
+       ==================================================================== */
+    function getDaysInMonth(m, y) {
+      return new Date(y, m, 0).getDate();
+    }
+
+    function initDobWheel() {
+      const dayCol = document.getElementById('dob-wheel-day');
+      const monthCol = document.getElementById('dob-wheel-month');
+      const yearCol = document.getElementById('dob-wheel-year');
+      if (!dayCol || !monthCol || !yearCol) return;
+
+      const currentYear = new Date().getFullYear();
+      const minYear = 1940, maxYear = currentYear - 8;
+
+      // Populate Months
+      monthCol.innerHTML = '<div class="wheel-spacer"></div>' + 
+        MONTH_NAMES.map((name, i) => `<div class="wheel-item ${i + 1 === dobState.month ? 'selected' : ''}" data-val="${i + 1}">${name}</div>`).join('') +
+        '<div class="wheel-spacer"></div>';
+
+      // Populate Years
+      let yHtml = '<div class="wheel-spacer"></div>';
+      for (let y = maxYear; y >= minYear; y--) {
+        yHtml += `<div class="wheel-item ${y === dobState.year ? 'selected' : ''}" data-val="${y}">${y}</div>`;
+      }
+      yHtml += '<div class="wheel-spacer"></div>';
+      yearCol.innerHTML = yHtml;
+
+      function renderDays() {
+        const totalDays = getDaysInMonth(dobState.month, dobState.year);
+        if (dobState.day > totalDays) dobState.day = totalDays;
+        let dHtml = '<div class="wheel-spacer"></div>';
+        for (let d = 1; d <= totalDays; d++) {
+          dHtml += `<div class="wheel-item ${d === dobState.day ? 'selected' : ''}" data-val="${d}">${d}</div>`;
+        }
+        dHtml += '<div class="wheel-spacer"></div>';
+        dayCol.innerHTML = dHtml;
+        bindWheelScroll(dayCol, 'day');
+        scrollToActive(dayCol, dobState.day);
+      }
+
+      function updateDobBadge() {
+        const badge = document.getElementById('dob-selected-preview');
+        if (badge) {
+          const mStr = MONTH_NAMES[dobState.month - 1];
+          badge.textContent = `📅 ${dobState.day} ${mStr} ${dobState.year}`;
+        }
+      }
+
+      function bindWheelScroll(col, type) {
+        let isScrolling = null;
+        col.onscroll = () => {
+          clearTimeout(isScrolling);
+          isScrolling = setTimeout(() => {
+            const itemH = 40;
+            const idx = Math.round(col.scrollTop / itemH);
+            const items = col.querySelectorAll('.wheel-item');
+            if (items[idx]) {
+              items.forEach(el => el.classList.remove('selected'));
+              items[idx].classList.add('selected');
+              const val = safeNumber(items[idx].dataset.val);
+              dobState[type] = val;
+              if (type === 'month' || type === 'year') renderDays();
+              updateDobBadge();
+            }
+          }, 60);
+        };
+
+        col.querySelectorAll('.wheel-item').forEach((item, idx) => {
+          item.onclick = () => {
+            col.scrollTo({ top: idx * 40, behavior: 'smooth' });
+          };
+        });
+      }
+
+      function scrollToActive(col, val) {
+        const items = Array.from(col.querySelectorAll('.wheel-item'));
+        const idx = items.findIndex(el => safeNumber(el.dataset.val) === val);
+        if (idx !== -1) {
+          col.scrollTop = idx * 40;
+          items.forEach(el => el.classList.remove('selected'));
+          items[idx].classList.add('selected');
+        }
+      }
+
+      bindWheelScroll(monthCol, 'month');
+      bindWheelScroll(yearCol, 'year');
+      renderDays();
+      scrollToActive(monthCol, dobState.month);
+      scrollToActive(yearCol, dobState.year);
+      updateDobBadge();
+    }
+    initDobWheel();
+
+    // Signup Form Submission
+    document.getElementById('auth-signup-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = safeString(document.getElementById('signup-name')?.value).trim();
+      const email = safeString(document.getElementById('signup-email')?.value).trim();
+      const rawPhone = safeString(document.getElementById('signup-phone')?.value).replace(/[^0-9]/g, '');
+      const pass = safeString(document.getElementById('signup-password')?.value);
+      const confirmPass = safeString(document.getElementById('signup-confirm-password')?.value);
+      const matchErr = document.getElementById('pass-match-error');
+      const btn = document.getElementById('signup-submit-btn');
+
+      if (!name || !email) { showToast('Name and Email are required', 'error'); return; }
+      if (isReservedUsername(name)) { showToast('Name is reserved', 'error'); return; }
+
+      if (!validateSignupPhone()) return;
+
+      if (pass !== confirmPass) {
+        matchErr.classList.remove('hidden');
+        showToast('Passwords do not match', 'error');
+        return;
+      }
+      matchErr.classList.add('hidden');
+
+      const fullPhone = `${selectedCountry.code}${selectedCountry.code === '+92' && rawPhone.startsWith('0') ? rawPhone.slice(1) : rawPhone}`;
+      const dobStr = `${dobState.year}-${String(dobState.month).padStart(2,'0')}-${String(dobState.day).padStart(2,'0')}`;
+      const generatedUsername = name.toLowerCase().replace(/[^a-z0-9]/g, '') + Math.floor(100 + Math.random() * 899);
+
+      btn.disabled = true; btn.textContent = 'Creating account...';
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const uid = cred.user.uid;
+        
+        // Auto-save completed profile in Firebase Database
+        await update(ref(db, `users/${uid}`), {
+          uid,
+          email,
+          name,
+          nameLower: name.toLowerCase(),
+          username: generatedUsername,
+          usernameLower: generatedUsername.toLowerCase(),
+          country: selectedCountry.name,
+          phone: fullPhone,
+          dob: dobStr,
+          gender: 'Other',
+          dp: DEFAULT_AVATAR,
+          bio: 'Hey there! I am using Talkora.',
+          website: '',
+          thoughtNote: '',
+          role: 'user',
+          verified: false,
+          banned: false,
+          isPrivate: false,
+          profileViewsEnabled: true,
+          dmPrivacy: 'Everyone',
+          commentsPrivacy: 'Everyone',
+          likedPrivacy: 'Only you',
+          followingPrivacy: 'Everyone',
+          notifPrefs: { likes: true, comments: true, follows: true },
+          profileViewsCount: 0,
+          extraFollowers: 0,
+          extraFollowing: 0,
+          extraLikes: 0,
+          online: true,
+          lastSeen: Date.now(),
+          createdAt: Date.now(),
+          profileCompleted: true
+        });
+
+        showToast('Account created successfully! Welcome to Talkora.', 'success');
+      } catch (err) {
+        const c = safeString(err?.code);
+        if (c === 'auth/email-already-in-use') showToast('Email already in use. Please log in.', 'error');
+        else showToast(safeString(err?.message, 'Sign up failed'), 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Create Account';
+      }
+    });
+
     onAuthStateChanged(auth, (firebaseUser) => {
       if (state.userUnsub) { state.userUnsub(); state.userUnsub = null; } clearAllListeners();
-      if (!firebaseUser) { state.user = null; state.profile = null; resetSessionState(); appShell.classList.add('hidden'); setupScreen.classList.add('hidden'); bannedScreen.classList.add('hidden'); authScreen.classList.remove('hidden'); hideSplash(); return; }
+      if (!firebaseUser) { state.user = null; state.profile = null; resetSessionState(); appShell.classList.add('hidden'); setupScreen.classList.add('hidden'); bannedScreen.classList.add('hidden'); forgotScreen.classList.add('hidden'); authScreen.classList.remove('hidden'); hideSplash(); return; }
       resetSessionState(); state.user = firebaseUser;
       state.userUnsub = onValue(ref(db, `users/${firebaseUser.uid}`), (snap) => {
         const uData = snap.exists() ? snap.val() : null;
-        if (uData && uData.banned === true) { authScreen.classList.add('hidden'); setupScreen.classList.add('hidden'); appShell.classList.add('hidden'); bannedScreen.classList.remove('hidden'); hideSplash(); return; }
+        if (uData && uData.banned === true) { authScreen.classList.add('hidden'); setupScreen.classList.add('hidden'); forgotScreen.classList.add('hidden'); appShell.classList.add('hidden'); bannedScreen.classList.remove('hidden'); hideSplash(); return; }
         bannedScreen.classList.add('hidden');
         if (!uData || uData.profileCompleted !== true || !safeString(uData.phone).trim() || !safeString(uData.country).trim()) {
-          authScreen.classList.add('hidden'); appShell.classList.add('hidden'); setupScreen.classList.remove('hidden');
+          authScreen.classList.add('hidden'); appShell.classList.add('hidden'); forgotScreen.classList.add('hidden'); setupScreen.classList.remove('hidden');
           const ni = document.getElementById('setup-name'); if (ni && !safeString(ni.value)) ni.value = safeString(uData?.name || firebaseUser.displayName);
           if (uData?.username) document.getElementById('setup-username').value = safeString(uData.username);
           if (uData?.country) document.getElementById('setup-country').value = safeString(uData.country);
@@ -666,15 +1198,6 @@
     });
 
     document.getElementById('banned-logout-btn')?.addEventListener('click', () => signOut(auth));
-    document.getElementById('auth-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault(); const email = safeString(document.getElementById('auth-email')?.value).trim(), pass = safeString(document.getElementById('auth-password')?.value), btn = document.getElementById('auth-submit-btn');
-      if (!email || pass.length < 6) { showToast('Valid email & 6+ char password required', 'error'); return; }
-      btn.disabled = true; btn.textContent = 'Authenticating...';
-      try { await signInWithEmailAndPassword(auth, email, pass); }
-      catch (err) { const c = safeString(err?.code); if (c === 'auth/user-not-found' || c === 'auth/invalid-credential') { try { await createUserWithEmailAndPassword(auth, email, pass); showToast('Account created!', 'success'); } catch (re) { showToast(safeString(re?.code) === 'auth/email-already-in-use' ? 'Incorrect password.' : safeString(re?.message, 'Auth failed'), 'error'); } } else showToast(safeString(err?.message, 'Sign in failed'), 'error'); }
-      finally { btn.disabled = false; btn.textContent = 'Continue with Email'; }
-    });
-    document.getElementById('forgot-password-btn')?.addEventListener('click', async () => { const email = safeString(document.getElementById('auth-email')?.value).trim(); if (!email) { showToast('Enter email first', 'error'); return; } try { await sendPasswordResetEmail(auth, email); showToast('Reset link sent!', 'success'); } catch (err) { showToast(safeString(err?.message, 'Error'), 'error'); } });
     document.getElementById('google-login-btn')?.addEventListener('click', async () => { const p = new GoogleAuthProvider(); try { await signInWithPopup(auth, p); } catch (err) { if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') signInWithRedirect(auth, p).catch(() => {}); else showToast(safeString(err?.message, 'Google login failed'), 'error'); } });
 
     document.getElementById('setup-dp-trigger')?.addEventListener('click', () => document.getElementById('setup-dp-input')?.click());
@@ -710,7 +1233,7 @@
     window.addEventListener('offline', () => { if (state.user) update(ref(db, `users/${state.user.uid}`), { online: false, lastSeen: serverTimestamp() }).catch(() => {}); });
 
     function enterAppShell() {
-      authScreen.classList.add('hidden'); setupScreen.classList.add('hidden'); appShell.classList.remove('hidden'); hideSplash();
+      authScreen.classList.add('hidden'); setupScreen.classList.add('hidden'); forgotScreen.classList.add('hidden'); appShell.classList.remove('hidden'); hideSplash();
       document.getElementById('composer-my-dp').src = safeString(state.profile?.dp, DEFAULT_AVATAR);
       setupPresence(); listenWarnings(); listenVerificationReq(); listenAdminConfigsAndAds(); listenFollowsAndBlocks();
       listenSavedPosts(); listenUserLikes(); listenChatPartners(); listenGroups(); listenNotificationsAndAnnouncements(); listenStories(); listenStoryArchive(); setupObservers();
@@ -763,7 +1286,6 @@
     });
 
     function listenAdminConfigsAndAds() {
-      // Dynamic ImgBB Key Listener from Firebase Config
       trackUnsub(onValue(ref(db, 'config/apiKeys/imgbb'), (s) => {
         if (s.exists() && s.val()) IMGBB_API_KEY = s.val();
       }, () => {}));
